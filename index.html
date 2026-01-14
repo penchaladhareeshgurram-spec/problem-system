@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awaken OS - Demon Slayer Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #010101;
+            color: #f3f4f6;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .thunder-gradient { background: linear-gradient(135deg, #facc15 0%, #fbbf24 50%, #d97706 100%); }
+        .thunder-glow { box-shadow: 0 0 50px rgba(250, 204, 21, 0.4); }
+        .lightning-text { color: #facc15; text-shadow: 0 0 20px rgba(250, 204, 21, 1), 0 0 50px rgba(250, 204, 21, 0.5); }
+        
+        #intro-overlay {
+            position: fixed; inset: 0; z-index: 9999; background: #000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            perspective: 1500px; overflow: hidden;
+        }
+
+        .slash-vfx {
+            position: absolute; width: 200%; height: 4px; background: white;
+            top: 50%; left: -50%; transform: rotate(-25deg) translateY(-50%);
+            box-shadow: 0 0 40px #fff, 0 0 80px #facc15;
+            z-index: 50; opacity: 0;
+        }
+        .animate-slash {
+            animation: slash-move 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        @keyframes slash-move {
+            0% { transform: rotate(-25deg) translateX(-100%); opacity: 1; }
+            100% { transform: rotate(-25deg) translateX(100%); opacity: 0; }
+        }
+
+        .wisteria-petal {
+            position: absolute; pointer-events: none; opacity: 0.6;
+            fill: #d8b4fe;
+            filter: drop-shadow(0 0 5px #a855f7);
+            z-index: 5;
+        }
+
+        .master-title-vfx {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 8rem;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(250, 204, 21, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 4rem;
+            opacity: 0;
+            transition: all 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+        }
+
+        .awaken-mastered {
+            opacity: 1;
+            letter-spacing: 1.2rem;
+            color: #facc15;
+            -webkit-text-stroke: 0px transparent;
+            text-shadow: 0 0 30px #facc15, 0 0 90px #eab308, 0 0 150px rgba(250,204,21,0.4);
+            transform: scale(1.1);
+        }
+
+        .vfx-lightning {
+            position: absolute; inset: 0; z-index: 2; pointer-events: none;
+            mix-blend-mode: color-dodge;
+        }
+
+        .strike-flash {
+            position: fixed; inset: 0; z-index: 10000; background: #fff;
+            opacity: 0; pointer-events: none;
+        }
+
+        .glass-panel { 
+            background: rgba(10, 10, 10, 0.85); 
+            backdrop-filter: blur(30px); 
+            border: 1px solid rgba(250, 204, 21, 0.12);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .zenitsu-pattern {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image: radial-gradient(circle, #facc15 0.5px, transparent 0.5px);
+            background-size: 60px 60px; opacity: 0.05;
+        }
+
+        .hidden { display: none !important; }
+
+        .ui-reveal {
+            animation: ui-reveal-anim 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes ui-reveal-anim {
+            0% { opacity: 0; transform: scale(1.1) translateY(30px); filter: blur(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+    </style>
+</head>
+<body onload="initDemonSlayerIntro()">
+    <div id="intro-overlay">
+        <div id="katana-slash" class="slash-vfx"></div>
+        <canvas id="lightning-canvas" class="vfx-lightning"></canvas>
+        <div id="vfx-flash" class="strike-flash"></div>
+        <svg style="display:none">
+            <symbol id="petal" viewBox="0 0 24 24">
+                <path d="M12,21C10,19 4,14 4,10A8,8 0 0,1 20,10C20,14 14,19 12,21Z" />
+            </symbol>
+        </svg>
+        <div class="relative z-10 flex flex-col items-center">
+            <div id="master-subtitle" class="text-white/40 font-orbitron text-[10px] tracking-[2rem] mb-6 opacity-0 transition-all duration-1000">
+                TOTAL CONCENTRATION
+            </div>
+            <h1 id="awaken-text" class="master-title-vfx">Awaken OS</h1>
+            <div id="master-status" class="mt-12 text-yellow-500 font-orbitron text-[8px] tracking-[1rem] opacity-0 transition-all duration-1000 uppercase font-black">
+                Hashira Access Synchronized
+            </div>
+        </div>
+    </div>
+
+    <div class="zenitsu-pattern"></div>
+    <div id="main-strike" class="strike-flash" style="z-index: 999;"></div>
+
+    <div id="ui-wrapper" class="opacity-0 h-screen overflow-y-auto">
+        <div id="auth-container" class="relative z-10 flex items-center justify-center min-h-screen px-4">
+            <div id="login-card" class="glass-panel p-12 rounded-[3rem] max-w-md w-full border-t-2 border-yellow-500/30">
+                <div class="text-center mb-10">
+                    <div class="inline-flex w-24 h-24 bg-yellow-500 rounded-[2rem] items-center justify-center mb-8 shadow-[0_0_80px_rgba(250,204,21,0.5)] transform rotate-45 group">
+                        <i class="fas fa-bolt-lightning text-5xl text-black -rotate-45 group-hover:scale-125 transition-transform duration-500"></i>
+                    </div>
+                    <h2 class="font-orbitron text-5xl font-black text-white uppercase tracking-tighter mb-2">Awaken</h2>
+                    <p class="text-yellow-500/40 text-[10px] font-bold uppercase tracking-[0.6rem]">Corps Neural Link</p>
+                </div>
+                <form id="login-form" class="space-y-6">
+                    <input type="email" id="login-email" required class="w-full bg-white/5 border border-white/10 p-6 rounded-2xl text-white outline-none focus:border-yellow-500 focus:bg-white/10 transition-all" placeholder="Identity Node">
+                    <input type="password" id="login-password" required class="w-full bg-white/5 border border-white/10 p-6 rounded-2xl text-white outline-none focus:border-yellow-500 focus:bg-white/10 transition-all" placeholder="Security Token">
+                    <button type="submit" class="w-full thunder-gradient text-black font-black py-6 rounded-2xl uppercase tracking-[0.4rem] shadow-2xl hover:brightness-125 transition-all active:scale-95">
+                        Link Synchronize
+                    </button>
+                </form>
+                <button onclick="switchAuth('signup')" class="mt-10 block w-full text-center text-[10px] font-bold text-gray-500 uppercase tracking-widest hover:text-yellow-500 transition-colors">
+                    Request New Access Node
+                </button>
+            </div>
+
+            <div id="signup-card" class="hidden glass-panel p-12 rounded-[3rem] max-w-md w-full border-t-2 border-yellow-500/30">
+                <div class="text-center mb-10">
+                    <h2 class="font-orbitron text-4xl font-black text-white uppercase mb-2">Registration</h2>
+                </div>
+                <form id="signup-form" class="space-y-4">
+                    <input type="text" id="signup-name" required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl text-white outline-none" placeholder="Display Handle">
+                    <input type="email" id="signup-email" required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl text-white outline-none" placeholder="Email Address">
+                    <input type="password" id="signup-password" required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl text-white outline-none" placeholder="Security Key">
+                    <select id="signup-role" class="w-full bg-black border border-white/10 p-5 rounded-2xl text-white outline-none">
+                        <option value="USER">User (Mizunoto)</option>
+                        <option value="ADMIN">Administrator (Hashira)</option>
+                    </select>
+                    <button type="submit" class="w-full thunder-gradient text-black font-black py-5 rounded-2xl uppercase tracking-widest">Register Node</button>
+                </form>
+                <button onclick="switchAuth('login')" class="mt-8 block w-full text-center text-[10px] font-bold text-yellow-500">Return to Terminal</button>
+            </div>
+        </div>
+
+        <div id="main-app" class="hidden min-h-screen flex flex-col">
+            <nav class="glass-panel border-b border-yellow-500/20 py-8 sticky top-0 z-50">
+                <div class="container mx-auto px-10 flex justify-between items-center">
+                    <div class="flex items-center gap-8">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center thunder-glow transform transition-all duration-1000 hover:rotate-[360deg]">
+                            <i class="fas fa-bolt text-black text-4xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-orbitron text-4xl font-black tracking-tighter lightning-text">AWAKEN OS</span>
+                            <span id="role-label" class="block text-[10px] text-gray-500 uppercase font-black tracking-[0.5rem] mt-1">Status: Master Active</span>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="w-16 h-16 flex items-center justify-center bg-red-500/10 text-red-500 border border-red-500/20 rounded-2xl hover:bg-red-500 hover:text-white transition-all shadow-lg">
+                        <i class="fas fa-power-off text-2xl"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="container mx-auto px-10 py-16 flex flex-col lg:flex-row gap-16">
+                <aside class="w-full lg:w-80 space-y-8">
+                    <div class="glass-panel p-4 rounded-[2.5rem] border-white/5 space-y-2">
+                        <button onclick="showSection('dashboard')" class="nav-btn w-full flex items-center gap-6 p-6 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all bg-yellow-500/10 border border-yellow-500/20 text-yellow-500">
+                            <i class="fas fa-compass text-lg"></i> Dashboard
+                        </button>
+                        <button onclick="showSection('reports')" class="nav-btn w-full flex items-center gap-6 p-6 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all hover:bg-white/5 text-gray-500">
+                            <i class="fas fa-scroll text-lg"></i> Mission Log
+                        </button>
+                    </div>
+                    
+                    <div id="admin-only-nav" class="hidden glass-panel p-4 rounded-[2.5rem] border-yellow-500/10">
+                        <button onclick="toggleSectorModal(true)" class="w-full flex items-center gap-6 p-6 rounded-2xl text-[11px] font-black uppercase tracking-widest text-black bg-yellow-500 mb-4 hover:scale-105 transition-all shadow-lg">
+                            <i class="fas fa-plus-circle text-lg"></i> New Sector
+                        </button>
+                        <button onclick="showSection('admin-console')" class="nav-btn w-full flex items-center gap-6 p-6 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all hover:bg-white/5 text-gray-500">
+                            <i class="fas fa-shield-alt text-lg"></i> Commander Node
+                        </button>
+                    </div>
+                </aside>
+
+                <main id="content-sections" class="flex-grow space-y-16">
+                    <div id="sec-dashboard" class="space-y-16">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                            <div class="glass-panel p-12 rounded-[3rem] border-b-8 border-yellow-500 group transition-all hover:bg-yellow-500/5">
+                                <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Ongoing Issues</span>
+                                <h2 id="stat-active" class="text-7xl font-orbitron font-black text-white mt-4 group-hover:scale-110 transition-transform">0</h2>
+                            </div>
+                            <div class="glass-panel p-12 rounded-[3rem] border-b-8 border-blue-500 group transition-all hover:bg-blue-500/5">
+                                <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">In Deployment</span>
+                                <h2 id="stat-progress" class="text-7xl font-orbitron font-black text-white mt-4 group-hover:scale-110 transition-transform">0</h2>
+                            </div>
+                            <div class="glass-panel p-12 rounded-[3rem] border-b-8 border-green-500 group transition-all hover:bg-green-500/5">
+                                <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest">Slayer Success</span>
+                                <h2 id="stat-resolved" class="text-7xl font-orbitron font-black text-white mt-4 group-hover:scale-110 transition-transform">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="relative glass-panel p-16 rounded-[4rem] flex flex-col md:flex-row items-center justify-between gap-16 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-transparent to-transparent"></div>
+                            <div class="relative z-10 space-y-4">
+                                <h2 class="font-orbitron text-5xl font-black text-white uppercase tracking-tighter leading-none">Incident<br>Deployment</h2>
+                                <p class="text-gray-500 max-w-lg text-lg leading-relaxed font-medium italic">"When lightning strikes, resolve is born." Submit field intel immediately.</p>
+                            </div>
+                            <button onclick="toggleModal(true)" class="relative z-10 thunder-gradient text-black font-black px-20 py-10 rounded-3xl uppercase tracking-[0.6rem] shadow-[0_0_100px_rgba(250,204,21,0.4)] hover:scale-110 active:scale-95 transition-all text-lg">
+                                Submit Intel
+                            </button>
+                        </div>
+
+                        <div class="space-y-10">
+                            <div class="flex items-center gap-6">
+                                <div class="h-[1px] flex-grow bg-white/10"></div>
+                                <h3 class="font-orbitron text-[12px] font-black text-gray-500 uppercase tracking-[1rem]">Authorized Sectors</h3>
+                                <div class="h-[1px] flex-grow bg-white/10"></div>
+                            </div>
+                            <div id="community-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10"></div>
+                        </div>
+                    </div>
+
+                    <div id="sec-reports" class="hidden space-y-10">
+                        <h1 class="font-orbitron text-5xl font-black text-white uppercase tracking-tighter">Mission Log</h1>
+                        <div id="user-reports-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+                    </div>
+
+                    <div id="sec-admin-console" class="hidden space-y-12">
+                        <h1 class="font-orbitron text-5xl font-black text-white uppercase tracking-tighter">Commander Node</h1>
+                        <div id="admin-management-view" class="space-y-8">
+                            <!-- Admin sector management injected here -->
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="h-[1px] flex-grow bg-white/10"></div>
+                            <h3 class="font-orbitron text-[10px] text-gray-500 uppercase tracking-widest font-black">Global Intel Feed</h3>
+                            <div class="h-[1px] flex-grow bg-white/10"></div>
+                        </div>
+                        <div id="global-reports-grid" class="space-y-8"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW SECTOR MODAL -->
+    <div id="sector-modal" class="hidden fixed inset-0 z-[101] bg-black/98 backdrop-blur-3xl flex items-center justify-center p-10">
+        <div class="glass-panel w-full max-w-2xl rounded-[4rem] border-t border-yellow-500/30 overflow-hidden">
+            <div class="bg-yellow-500 p-10 text-black flex justify-between items-center">
+                <h3 class="font-orbitron font-black text-2xl uppercase tracking-tighter">New Operation Sector</h3>
+                <button onclick="toggleSectorModal(false)" class="text-5xl">&times;</button>
+            </div>
+            <form id="sector-form" class="p-12 space-y-8">
+                <input type="text" id="sec-name" required class="w-full bg-white/5 border border-white/10 p-6 rounded-3xl text-white outline-none" placeholder="Sector Codename">
+                <textarea id="sec-desc" required rows="3" class="w-full bg-white/5 border border-white/10 p-6 rounded-3xl text-white outline-none" placeholder="Operation Objectives..."></textarea>
+                <button type="submit" class="w-full thunder-gradient text-black font-black py-6 rounded-3xl uppercase tracking-widest text-lg">Initialize Sector</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- INCIDENT MODAL -->
+    <div id="report-modal" class="hidden fixed inset-0 z-[100] bg-black/98 backdrop-blur-3xl flex items-center justify-center p-10">
+        <div class="glass-panel w-full max-w-3xl rounded-[4rem] border-t border-yellow-500/30 overflow-hidden">
+            <div class="bg-yellow-500 p-12 text-black flex justify-between items-center">
+                <h3 class="font-orbitron font-black text-3xl uppercase tracking-tighter">Slayer Intel Protocol</h3>
+                <button onclick="toggleModal(false)" class="text-6xl font-light hover:rotate-90 transition-transform">&times;</button>
+            </div>
+            <form id="report-form" class="p-16 space-y-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black text-yellow-500 uppercase tracking-widest ml-4">Deployment Sector</label>
+                        <select id="rep-comm" required class="w-full bg-white/5 border border-white/10 p-6 rounded-3xl text-white focus:border-yellow-500 outline-none text-lg"></select>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black text-yellow-500 uppercase tracking-widest ml-4">Intel Subject</label>
+                        <input type="text" id="rep-title" required class="w-full bg-white/5 border border-white/10 p-6 rounded-3xl text-white focus:border-yellow-500 outline-none text-lg" placeholder="e.g. Broken Barrier">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <label class="text-[10px] font-black text-yellow-500 uppercase tracking-widest ml-4">Mission Details</label>
+                    <textarea id="rep-desc" required rows="4" class="w-full bg-white/5 border border-white/10 p-6 rounded-3xl text-white focus:border-yellow-500 outline-none text-lg" placeholder="Full technical context..."></textarea>
+                </div>
+                <div class="p-4 bg-yellow-500/5 rounded-2xl border border-yellow-500/20 flex items-center justify-between">
+                    <span class="text-xs font-bold text-yellow-500 uppercase tracking-widest">GPS Intel Tracking</span>
+                    <button type="button" onclick="captureGPS()" id="gps-btn" class="bg-yellow-500 text-black px-6 py-2 rounded-xl text-[10px] font-black uppercase hover:scale-105 transition-transform">
+                        Tag Coordinates
+                    </button>
+                </div>
+                <button type="submit" class="w-full thunder-gradient text-black font-black py-8 rounded-[2.5rem] uppercase tracking-[0.7rem] shadow-2xl hover:scale-[1.03] transition-all text-xl">
+                    Deploy Strike
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('lightning-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let currentGPS = null;
+
+        function initDemonSlayerIntro() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            const title = document.getElementById('awaken-text');
+            const sub = document.getElementById('master-subtitle');
+            const status = document.getElementById('master-status');
+            const overlay = document.getElementById('intro-overlay');
+            const ui = document.getElementById('ui-wrapper');
+            const slash = document.getElementById('katana-slash');
+            const flash = document.getElementById('vfx-flash');
+            startPetalRain();
+            setTimeout(() => { sub.style.opacity = '1'; sub.style.letterSpacing = '1.2rem'; }, 800);
+            setTimeout(() => { title.classList.add('awaken-mastered'); canvas.style.opacity = '1'; renderMasterLightning(); }, 1800);
+            setTimeout(() => { status.style.opacity = '1'; status.style.letterSpacing = '0.6rem'; }, 2600);
+            setTimeout(() => { slash.classList.add('animate-slash'); flash.style.opacity = '1'; setTimeout(() => flash.style.opacity = '0', 100); }, 4000);
+            setTimeout(() => { overlay.style.opacity = '0'; ui.classList.add('ui-reveal'); document.body.style.overflow = 'auto'; setTimeout(() => overlay.remove(), 1500); }, 5500);
+        }
+
+        function captureGPS() {
+            const btn = document.getElementById('gps-btn');
+            btn.innerText = "Locating...";
+            navigator.geolocation.getCurrentPosition((pos) => {
+                currentGPS = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                btn.innerText = "Target Locked";
+                btn.classList.replace('bg-yellow-500', 'bg-green-500');
+            }, (err) => { btn.innerText = "Sync Failed"; btn.classList.replace('bg-yellow-500', 'bg-red-500'); });
+        }
+
+        function startPetalRain() {
+            const container = document.getElementById('intro-overlay');
+            for(let i=0; i<30; i++) {
+                const petal = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                petal.setAttribute("class", "wisteria-petal");
+                petal.setAttribute("width", Math.random() * 15 + 10);
+                petal.setAttribute("height", "20");
+                petal.innerHTML = `<use href="#petal" />`;
+                petal.style.left = Math.random() * 100 + "vw";
+                petal.style.top = "-5vh";
+                petal.style.animation = `petal-fall ${Math.random() * 5 + 5}s linear infinite`;
+                petal.style.animationDelay = Math.random() * 5 + "s";
+                container.appendChild(petal);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes petal-fall {0% { transform: translateY(0) rotate(0deg) translateX(0); }100% { transform: translateY(110vh) rotate(720deg) translateX(50px); }}`;
+        document.head.appendChild(style);
+
+        function renderMasterLightning() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = '#fbbf24';
+            if(Math.random() > 0.65) drawEliteBolt();
+            requestAnimationFrame(renderMasterLightning);
+        }
+
+        function drawEliteBolt() {
+            let x = Math.random() * width;
+            let y = 0;
+            ctx.beginPath(); ctx.moveTo(x, y);
+            while(y < height) { x += (Math.random() - 0.5) * 150; y += Math.random() * 60; ctx.lineTo(x, y); }
+            ctx.stroke();
+        }
+
+        // APP CORE
+        let currentUser = null;
+        let reports = JSON.parse(localStorage.getItem('zen_reports_v6') || '[]');
+        let communities = JSON.parse(localStorage.getItem('zen_comms_v6') || '[]');
+
+        function switchAuth(type) {
+            document.getElementById('login-card').classList.toggle('hidden', type === 'signup');
+            document.getElementById('signup-card').classList.toggle('hidden', type === 'login');
+        }
+
+        function login(user) {
+            currentUser = user;
+            document.getElementById('auth-container').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            if(user.role === 'ADMIN') document.getElementById('admin-only-nav').classList.remove('hidden');
+            renderData();
+        }
+
+        function logout() { location.reload(); }
+
+        function toggleModal(show) {
+            const myComms = communities.filter(c => currentUser.role === 'ADMIN' || (c.members && c.members.includes(currentUser.email)));
+            if(show && myComms.length === 0) return alert("Unauthorized node: No sector clearance.");
+            document.getElementById('report-modal').classList.toggle('hidden', !show);
+            if(show) {
+                const sel = document.getElementById('rep-comm');
+                sel.innerHTML = myComms.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+            }
+        }
+
+        function toggleSectorModal(show) {
+            document.getElementById('sector-modal').classList.toggle('hidden', !show);
+        }
+
+        document.getElementById('login-form').onsubmit = (e) => {
+            e.preventDefault();
+            const users = JSON.parse(localStorage.getItem('os_users_v3') || '[]');
+            const user = users.find(u => u.email === document.getElementById('login-email').value && u.password === document.getElementById('login-password').value);
+            if(user) login(user); else alert("Sync rejected.");
+        };
+
+        document.getElementById('signup-form').onsubmit = (e) => {
+            e.preventDefault();
+            const users = JSON.parse(localStorage.getItem('os_users_v3') || '[]');
+            const email = document.getElementById('signup-email').value;
+            if(users.some(u => u.email === email)) return alert("Node already exists.");
+            const newUser = { 
+                name: document.getElementById('signup-name').value, 
+                email, 
+                password: document.getElementById('signup-password').value, 
+                role: document.getElementById('signup-role').value 
+            };
+            users.push(newUser);
+            localStorage.setItem('os_users_v3', JSON.stringify(users));
+            alert("Node deployed. Please link.");
+            switchAuth('login');
+        };
+
+        document.getElementById('sector-form').onsubmit = (e) => {
+            e.preventDefault();
+            const newSector = {
+                id: Date.now(),
+                name: document.getElementById('sec-name').value,
+                desc: document.getElementById('sec-desc').value,
+                creator: currentUser.email,
+                members: [currentUser.email]
+            };
+            communities.push(newSector);
+            localStorage.setItem('zen_comms_v6', JSON.stringify(communities));
+            toggleSectorModal(false);
+            e.target.reset();
+            renderData();
+        };
+
+        document.getElementById('report-form').onsubmit = (e) => {
+            e.preventDefault();
+            const newReport = { id: Date.now(), comm: document.getElementById('rep-comm').value, title: document.getElementById('rep-title').value, desc: document.getElementById('rep-desc').value, status: 'PENDING', user: currentUser.name, email: currentUser.email, time: new Date().toLocaleString(), gps: currentGPS };
+            reports.unshift(newReport);
+            localStorage.setItem('zen_reports_v6', JSON.stringify(reports));
+            toggleModal(false); e.target.reset(); currentGPS = null;
+            renderData();
+        };
+
+        function addMemberToSector(sectorId) {
+            const email = prompt("Enter the target node email for clearance:");
+            if(!email) return;
+            const sector = communities.find(c => c.id == sectorId);
+            if(sector.members.includes(email)) return alert("Node already has clearance.");
+            sector.members.push(email);
+            localStorage.setItem('zen_comms_v6', JSON.stringify(communities));
+            renderData();
+            alert("Clearance granted.");
+        }
+
+        function removeMemberFromSector(sectorId, email) {
+            if(email === currentUser.email) return alert("Master Node cannot be self-ejected.");
+            const sector = communities.find(c => c.id == sectorId);
+            sector.members = sector.members.filter(m => m !== email);
+            localStorage.setItem('zen_comms_v6', JSON.stringify(communities));
+            renderData();
+        }
+
+        function updateMissionStatus(id, status) {
+            const r = reports.find(rep => rep.id == id);
+            r.status = status;
+            localStorage.setItem('zen_reports_v6', JSON.stringify(reports));
+            renderData();
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('#content-sections > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(`sec-${id}`).classList.remove('hidden');
+            renderData();
+        }
+
+        function renderData() {
+            document.getElementById('stat-active').innerText = reports.filter(r => r.status === 'PENDING').length;
+            document.getElementById('stat-progress').innerText = reports.filter(r => r.status === 'IN_PROGRESS').length;
+            document.getElementById('stat-resolved').innerText = reports.filter(r => r.status === 'RESOLVED').length;
+
+            const cGrid = document.getElementById('community-grid');
+            const rGrid = document.getElementById('user-reports-grid');
+            const aGrid = document.getElementById('global-reports-grid');
+            const mZone = document.getElementById('admin-management-view');
+            
+            cGrid.innerHTML = ''; rGrid.innerHTML = ''; aGrid.innerHTML = '';
+            if(mZone) mZone.innerHTML = '';
+
+            const visibleComms = communities.filter(c => currentUser.role === 'ADMIN' || (c.members && c.members.includes(currentUser.email)));
+            visibleComms.forEach(c => {
+                cGrid.innerHTML += `
+                    <div class="glass-panel p-10 rounded-[3rem] border-yellow-500/10 hover:border-yellow-500 transition-all">
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-14 h-14 bg-yellow-500 text-black flex items-center justify-center rounded-2xl font-black text-2xl">${c.name[0]}</div>
+                            <h4 class="font-orbitron font-bold text-white uppercase text-lg">${c.name}</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 line-clamp-2 leading-relaxed">${c.desc}</p>
+                    </div>`;
+                
+                // If I am creator, show management
+                if(c.creator === currentUser.email && mZone) {
+                    mZone.innerHTML += `
+                        <div class="glass-panel p-8 rounded-[2rem] border-yellow-500/30">
+                            <div class="flex justify-between items-center mb-6">
+                                <div>
+                                    <h4 class="font-orbitron font-bold text-white uppercase text-xl">${c.name}</h4>
+                                    <p class="text-[10px] text-yellow-500 uppercase tracking-widest">Master Clearance Node</p>
+                                </div>
+                                <button onclick="addMemberToSector(${c.id})" class="bg-yellow-500 text-black px-6 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg">Enlist Node</button>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                ${c.members.map(m => `
+                                    <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-[10px] font-bold text-gray-400">
+                                        ${m}
+                                        ${m !== currentUser.email ? `<button onclick="removeMemberFromSector(${c.id}, '${m}')" class="text-red-500 hover:text-red-300 ml-2">&times;</button>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                }
+            });
+
+            reports.forEach(r => {
+                const gpsHtml = r.gps ? `<a href="https://www.google.com/maps?q=${r.gps.lat},${r.gps.lng}" target="_blank" class="text-[9px] font-black text-blue-400 hover:underline uppercase tracking-widest"><i class="fas fa-location-arrow mr-1"></i> GPS Locked</a>` : '<span class="text-[9px] font-black text-gray-700 uppercase tracking-widest">No GPS Data</span>';
+                
+                const card = `
+                    <div class="glass-panel p-10 rounded-[3rem] border-l-4 border-yellow-500">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h4 class="font-orbitron font-bold text-white uppercase text-lg">${r.title}</h4>
+                                <p class="text-[10px] text-yellow-500/50 uppercase tracking-widest">${r.comm}</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-2">
+                                <span class="bg-yellow-500 text-black text-[9px] font-black px-3 py-1 rounded uppercase">${r.status}</span>
+                                ${currentUser.role === 'ADMIN' ? `
+                                    <div class="flex gap-1">
+                                        <button onclick="updateMissionStatus(${r.id}, 'IN_PROGRESS')" class="bg-blue-500/20 text-blue-400 text-[8px] p-1 rounded border border-blue-500/30">MOVE</button>
+                                        <button onclick="updateMissionStatus(${r.id}, 'RESOLVED')" class="bg-green-500/20 text-green-400 text-[8px] p-1 rounded border border-green-500/30">SLAY</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-6">${r.desc}</p>
+                        <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                            ${gpsHtml}
+                            <div class="text-right">
+                                <p class="text-[9px] text-gray-600 font-bold uppercase">Reported By: ${r.user}</p>
+                                <p class="text-[8px] text-gray-700 font-bold uppercase">${r.time}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                if(r.email === currentUser.email) rGrid.innerHTML += card;
+                if(currentUser.role === 'ADMIN') aGrid.innerHTML += card;
+            });
+        }
+
+        if(!localStorage.getItem('os_users_v3')) localStorage.setItem('os_users_v3', JSON.stringify([{ name: 'Hashira Master', email: 'admin@corps.com', password: 'admin', role: 'ADMIN' }]));
+        if(!localStorage.getItem('zen_comms_v6')) localStorage.setItem('zen_comms_v6', JSON.stringify([{ name: 'Sector 7', desc: 'Central command district.', creator: 'admin@corps.com', members: ['admin@corps.com'], id: 1 }]));
+    </script>
+</body>
+</html>
