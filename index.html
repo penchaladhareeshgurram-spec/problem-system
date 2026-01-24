@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComplaintHub - Smart Complaint Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --primary-dark: #00a8cc;
+            --primary-light: #4dffff;
+            --secondary: #ffd700;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #1a1410;
+            --bg-light: #2d2420;
+            --text-dark: #f5f5f5;
+            --text-light: #b8b8b8;
+            --border-color: #00d9ff;
+            --glow-color: #00d9ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1410 0%, #2d2420 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1410;
+            box-shadow: 0 2px 8px rgba(0,217,255,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00d9ff;
+            border-bottom-color: var(--glow-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d9ff 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #b8b8b8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .hero-image {
+            max-width: 600px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border: 2px solid #00d9ff;
+            font-size: 4rem;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            background: #2d2420;
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+            border-top: 2px solid #00d9ff;
+            border-bottom: 2px solid #00d9ff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d9ff;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Groups Styles */
+        .groups-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .group-card {
+            background: #1a1410;
+            border: 2px solid #00d9ff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .group-card:hover {
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.4), 0 0 50px rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+        }
+
+        .group-card h3 {
+            color: #00d9ff;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .group-info {
+            color: #b8b8b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .group-info strong {
+            color: #ffd700;
+        }
+
+        .members-list {
+            background: #2d2420;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .member-item {
+            color: #b8b8b8;
+            padding: 0.5rem;
+            border-bottom: 1px solid #00d9ff;
+            font-size: 0.85rem;
+        }
+
+        .member-item:last-child {
+            border-bottom: none;
+        }
+
+        .group-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Camera Styles */
+        .camera-section {
+            background: #2d2420;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #00d9ff;
+        }
+
+        .camera-container {
+            position: relative;
+            margin-bottom: 1rem;
+            background: #1a1410;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 2px solid #00d9ff;
+        }
+
+        #cameraFeed {
+            width: 100%;
+            height: 300px;
+            display: block;
+            border-radius: 0.5rem;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .camera-btn {
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8cc 100%);
+            color: #1a1410;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .camera-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .camera-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #capturedImage {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 0.5rem;
+            border: 2px solid #00d9ff;
+            margin-bottom: 1rem;
+        }
+
+        .location-info {
+            background: #1a1410;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .location-info strong {
+            color: #00d9ff;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #1a1410 0%, #2d2420 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 2px solid #00d9ff;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.4), 0 12px 24px rgba(0, 217, 255, 0.2);
+            border-color: #ffd700;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+
+        .feature-card p {
+            color: #b8b8b8;
+            font-size: 0.95rem;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .dashboard-container {
+            background: #1a1410;
+            border-radius: 1.5rem;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+            overflow: hidden;
+            border: 2px solid #00d9ff;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8cc 100%);
+            color: #1a1410;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 2rem;
+            background: #2d2420;
+        }
+
+        .stat-box {
+            background: #1a1410;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .stat-box.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-box.success {
+            border-left-color: var(--success);
+        }
+
+        .stat-box.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00d9ff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .stat-label {
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+
+        /* Complaint Form */
+        .form-section {
+            background: #2d2420;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            border: 2px solid #00d9ff;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #00d9ff;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #1a1410;
+            color: #f5f5f5;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.6), inset 0 0 10px rgba(0, 217, 255, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .priority-selector {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .priority-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .priority-option input {
+            display: none;
+        }
+
+        .priority-option input:checked + label {
+            margin: 0;
+        }
+
+        .priority-option:has(input:checked) {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Complaints List */
+        .complaints-list {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .complaint-item {
+            background: #1a1410;
+            border: 2px solid #00d9ff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .complaint-item:hover {
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3), 0 4px 12px rgba(0, 217, 255, 0.2);
+            border-color: #ffd700;
+        }
+
+        .complaint-info {
+            flex: 1;
+        }
+
+        .complaint-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #00d9ff;
+        }
+
+        .complaint-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #b8b8b8;
+        }
+
+        .complaint-description {
+            color: #b8b8b8;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-open {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .status-in-progress {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-resolved {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-closed {
+            background: rgba(107, 114, 128, 0.1);
+            color: #6b7280;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .priority-medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .priority-low {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .complaint-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1410;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid #00d9ff;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #00d9ff;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #00d9ff;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1410;
+            color: #f5f5f5;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 2px solid #00d9ff;
+            box-shadow: 0 -5px 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #00d9ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #cbd5e1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .complaint-item {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            min-width: 300px;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .auth-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #1f3a5f 0%, #2d5a8c 20%, #3d7aac 40%, #d0e8f2 100%);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%25" style="stop-color:%23ffffff;stop-opacity:0.9" /><stop offset="100%25" style="stop-color:%23e8f4f8;stop-opacity:1" /></linearGradient></defs><polygon points="0,400 200,250 400,350 600,180 800,300 1000,220 1200,350 1200,600 0,600" fill="%23f5f5f5"/><polygon points="100,450 250,320 450,400 650,250 850,370 1050,290 1200,420 1200,600 0,600" fill="%23ffffff"/><polygon points="0,500 150,380 350,470 550,350 750,450 950,380 1200,500 1200,600 0,600" fill="%23f0f8ff"/></svg>') repeat-x bottom;
+            background-size: 1200px 300px;
+            background-position: 0 0;
+            z-index: 1;
+        }
+
+        .auth-page::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            background: radial-gradient(ellipse 400px 200px at 20% 100%, rgba(255,255,255,0.8) 0%, transparent 70%),
+                        radial-gradient(ellipse 500px 250px at 80% 100%, rgba(255,255,255,0.7) 0%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .auth-page.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background: #1a1410;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0,217,255,0.3), 0 0 40px rgba(0,217,255,0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            border: 2px solid #00d9ff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8cc 100%);
+            color: #1a1410;
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,217,255,0.4);
+        }
+
+        .auth-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .auth-header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .auth-body {
+            padding: 1.5rem;
+            background: #2d2420;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #00d9ff;
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 0.7rem;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #b8b8b8;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .auth-tab-btn.active {
+            color: #00d9ff;
+            border-bottom-color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 0.7rem;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+            color: #ffd700;
+            font-size: 0.85rem;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 0.55rem 0.7rem;
+            border: 2px solid #00d9ff;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: #1a1410;
+            color: #f5f5f5;
+        }
+
+        .auth-form input:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.6), inset 0 0 10px rgba(0, 217, 255, 0.1);
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            right: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem 0.4rem;
+        }
+
+        .password-toggle-btn:hover {
+            color: var(--primary);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .remember-forgot label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .remember-forgot a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .remember-forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #00d9ff 0%, #00a8cc 100%);
+            color: #1a1410;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.6), 0 6px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .auth-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 0.8rem 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .auth-divider span {
+            margin: 0 0.75rem;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-btn {
+            padding: 0.65rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            display: none;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--danger);
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            display: none;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--success);
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .main-content {
+            display: block;
+        }
+
+        .main-content.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Page -->
+    <div id="authPage" class="auth-page active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1><svg width="32" height="32" viewBox="0 0 100 100" style="display:inline-block;vertical-align:middle;margin-right:8px"><defs><linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" /><stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" /></linearGradient></defs><circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGrad)" stroke-width="3"/><path d="M 30 50 L 50 30 L 70 50 L 50 70 Z" fill="none" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="8" fill="url(#logoGrad)"/><circle cx="50" cy="50" r="15" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/></svg> ComplaintHub</h1>
+                <p>Smart Complaint Management System</p>
+            </div>
+            <div class="auth-body">
+                <div class="error-message" id="authError"></div>
+                <div class="success-message" id="authSuccess"></div>
+
+                <!-- Auth Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button class="auth-tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm" onsubmit="handleAuthLogin(event)">
+                    <div class="form-group">
+                        <label for="authLoginEmail">Email Address</label>
+                        <input type="email" id="authLoginEmail" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authLoginPassword">Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="authLoginPassword" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('authLoginPassword')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox" id="rememberMe"> Remember me
+                        </label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">Sign In</button>
+
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn" onclick="socialLogin('google')" title="Login with Google">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                        </button>
+                        <button type="button" class="social-btn" onclick="socialLogin('facebook')" title="Login with Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="auth-footer">
+                        Don't have an account? <a href="#" onclick="switchAuthTab('signup'); return false;">Sign up here</a>
+                    </div>
+                </form>
+
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm" onsubmit="handleAuthSignup(event)">
+                    <div class="form-group">
+                        <label for="authSignupName">Full Name</label>
+                        <input type="text" id="authSignupName" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authSignupEmail">Email Address</label>
+                        <input type="email" id="authSignupEmail" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authSignupPassword">Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="authSignupPassword" placeholder="••••••••" minlength="6" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('authSignupPassword')">👁️</button>
+                        </div>
+                        <small style="color: var(--text-light); display: block; margin-top: 0.3rem;">Minimum 6 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authSignupConfirm">Confirm Password</label>
+                        <div class="password-toggle">
+                            <input type="password" id="authSignupConfirm" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('authSignupConfirm')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: flex-start; font-weight: 500;">
+                            <input type="checkbox" style="width: auto; margin-right: 0.5rem; margin-top: 0.25rem;" required>
+                            <span>I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a> and <a href="#" style="color: var(--primary); text-decoration: none;">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">Create Account</button>
+
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn" onclick="socialLogin('google')" title="Signup with Google">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                        </button>
+                        <button type="button" class="social-btn" onclick="socialLogin('facebook')" title="Signup with Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" onclick="switchAuthTab('login'); return false;">Sign in here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="mainContent" class="main-content hidden">
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><svg width="28" height="28" viewBox="0 0 100 100" style="display:inline-block;vertical-align:middle;margin-right:8px"><defs><linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" /><stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" /></linearGradient></defs><circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGrad2)" stroke-width="3"/><path d="M 30 50 L 50 30 L 70 50 L 50 70 Z" fill="none" stroke="url(#logoGrad2)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="8" fill="url(#logoGrad2)"/><circle cx="50" cy="50" r="15" fill="none" stroke="url(#logoGrad2)" stroke-width="1.5" opacity="0.6"/></svg> ComplaintHub</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#groups">Groups</a></li>
+                <li><a href="#complaints">My Complaints</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="btn btn-primary btn-small" onclick="openLoginModal()">Login</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Smart Complaint Management System</h1>
+            <p>Submit, track, and resolve complaints efficiently with real-time updates and comprehensive analytics.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openComplaintModal()">File a Complaint</button>
+                <button class="btn btn-secondary" onclick="openGroupsModal()">Create Group</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('dashboard').scrollIntoView()">View Dashboard</button>
+            </div>
+        </div>
+        <div class="hero-image">📋</div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title">Powerful Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Processing</h3>
+                <p>Submit complaints instantly and get real-time status updates on your requests.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Advanced Analytics</h3>
+                <p>Comprehensive dashboards with insights into complaint trends and resolution rates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Notifications</h3>
+                <p>Get instant notifications for status changes and important updates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure & Private</h3>
+                <p>Enterprise-grade security ensuring your data is always protected.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Access your complaints from any device, anywhere, anytime.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Multi-Level Support</h3>
+                <p>Dedicated support team available 24/7 for assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section id="dashboard" class="dashboard-section">
+        <h2 class="section-title">Your Dashboard</h2>
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h2>Complaint Overview</h2>
+                <p>Real-time metrics and statistics</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">47</div>
+                    <div class="stat-label">Total Complaints</div>
+                </div>
+                <div class="stat-box success">
+                    <div class="stat-number" style="color: var(--success);">31</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+                <div class="stat-box warning">
+                    <div class="stat-number" style="color: var(--warning);">12</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-box danger">
+                    <div class="stat-number" style="color: var(--danger);">4</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Complaint Section -->
+    <section class="form-section" id="complaint-form-section">
+        <h2 class="section-title">File a New Complaint</h2>
+        <div class="form-container">
+            <form id="complaintForm" onsubmit="submitComplaint(event)">
+                <div class="camera-section">
+                    <h4 style="color: #00d9ff; margin-bottom: 1rem;">📷 Capture Problem Photo</h4>
+                    
+                    <div id="locationInfo" class="location-info" style="display: none;">
+                        <strong>📍 Location:</strong><br>
+                        Latitude: <span id="latitude">--</span><br>
+                        Longitude: <span id="longitude">--</span><br>
+                        Accuracy: <span id="accuracy">--</span>m
+                    </div>
+
+                    <div class="camera-container">
+                        <video id="cameraFeed" autoplay playsinline></video>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button type="button" class="camera-btn" onclick="startCamera()" id="startCameraBtn">📹 Start Camera</button>
+                        <button type="button" class="camera-btn" onclick="capturePhoto()" id="captureBtn" style="display: none;">📸 Capture Photo</button>
+                        <button type="button" class="camera-btn" onclick="stopCamera()" id="stopCameraBtn" style="display: none;">⏹️ Stop Camera</button>
+                        <button type="button" class="camera-btn" onclick="getLocation()">📍 Get Location</button>
+                    </div>
+
+                    <img id="capturedImage" style="display: none;">
+                    <input type="hidden" id="photoData" name="photoData">
+                    <input type="hidden" id="locationData" name="locationData">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Complaint Date *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="groupSelect">Select Group (Optional)</label>
+                    <select id="groupSelect" name="groupSelect">
+                        <option value="">Personal Complaint</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="service">Service Quality</option>
+                        <option value="product">Product Defect</option>
+                        <option value="billing">Billing Issue</option>
+                        <option value="delivery">Delivery Problem</option>
+                        <option value="customer-support">Customer Support</option>
+                        <option value="infrastructure">Infrastructure Issue</option>
+                        <option value="safety">Safety Concern</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority Level *</label>
+                    <div class="priority-selector">
+                        <div class="priority-option">
+                            <input type="radio" id="low" name="priority" value="low" required>
+                            <label for="low">Low</label>
+                        </div>
+                        <div class="priority-option">
+                            <input type="radio" id="medium" name="priority" value="medium" checked>
+                            <label for="medium">Medium</label>
+                        </div>
+                        <div class="priority-option">
+                            <input type="radio" id="high" name="priority" value="high">
+                            <label for="high">High</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Brief description of your complaint">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description *</label>
+                    <textarea id="description" name="description" required placeholder="Please provide detailed information about your complaint..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Complaint</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Groups Section -->
+    <section id="groups" class="form-section">
+        <h2 class="section-title">Residency Groups</h2>
+        <div class="groups-container">
+            <button class="btn btn-primary" onclick="openGroupsModal()" style="margin-bottom: 2rem;">+ Create New Group</button>
+            <div id="groupsList" class="groups-grid">
+                <!-- Groups will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaints List -->
+    <section id="complaints" class="complaints-list">
+        <h2 class="section-title">My Complaints</h2>
+        
+        <!-- Filters -->
+        <div style="background: white; padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group" style="margin: 0;">
+                    <label for="searchInput">Search</label>
+                    <input type="text" id="searchInput" placeholder="Search by title or description..." onkeyup="applyFilters()">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter" onchange="applyFilters()">
+                        <option value="">All Status</option>
+                        <option value="open">Open</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="priorityFilter">Priority</label>
+                    <select id="priorityFilter" onchange="applyFilters()">
+                        <option value="">All Priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="">All Categories</option>
+                        <option value="service">Service Quality</option>
+                        <option value="product">Product Defect</option>
+                        <option value="billing">Billing Issue</option>
+                        <option value="delivery">Delivery Problem</option>
+                        <option value="customer-support">Customer Support</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="clearFilters()" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Clear Filters</button>
+        </div>
+
+        <div id="complaintsList">
+            <!-- Complaint items will be added here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>ComplaintHub is dedicated to providing a seamless platform for managing and resolving customer complaints efficiently.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Status Page</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ComplaintHub. All rights reserved. | Built with ❤️ for better complaint management</p>
+        </div>
+    </footer>
+
+    <!-- Groups Modal -->
+    <div id="groupsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create/Manage Groups</h2>
+                <button class="close-btn" onclick="closeGroupsModal()">&times;</button>
+            </div>
+            <div style="padding: 0 1.5rem;">
+                <div class="auth-tabs" style="margin-bottom: 1.5rem;">
+                    <button class="auth-tab-btn active" onclick="switchGroupTab('create')" style="color: #b8b8b8;">Create New</button>
+                    <button class="auth-tab-btn" onclick="switchGroupTab('manage')" style="color: #b8b8b8;">Manage Members</button>
+                </div>
+
+                <!-- Create Group Form -->
+                <form class="auth-form active" id="createGroupForm" onsubmit="createGroup(event)" style="display: block;">
+                    <div class="form-group">
+                        <label for="groupName">Group Name *</label>
+                        <input type="text" id="groupName" required placeholder="e.g., Tower A Residents">
+                    </div>
+                    <div class="form-group">
+                        <label for="groupDescription">Description</label>
+                        <textarea id="groupDescription" placeholder="Group description..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupType">Residency Type *</label>
+                        <select id="groupType" required>
+                            <option value="">Select type</option>
+                            <option value="apartment">Apartment Complex</option>
+                            <option value="society">Residential Society</option>
+                            <option value="housing">Housing Colony</option>
+                            <option value="condo">Condominium</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Group</button>
+                </form>
+
+                <!-- Manage Members Form -->
+                <div class="auth-form" id="manageGroupForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="selectGroup">Select Group *</label>
+                        <select id="selectGroup" onchange="loadGroupMembers()" required>
+                            <option value="">-- Select a group --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="memberEmail">Add Member Email *</label>
+                        <input type="email" id="memberEmail" placeholder="member@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="memberName">Member Name</label>
+                        <input type="text" id="memberName" placeholder="Full Name">
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;" onclick="addMember()">Add Member</button>
+
+                    <div id="currentMembers" style="background: #2d2420; padding: 1rem; border-radius: 0.5rem; display: none;">
+                        <h4 style="color: #00d9ff; margin-bottom: 1rem;">Current Members</h4>
+                        <div id="membersList" class="members-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Modal -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>File a New Complaint</h2>
+                <button class="close-btn" onclick="closeComplaintModal()">&times;</button>
+            </div>
+            <form onsubmit="submitComplaint(event)">
+                <div class="form-group">
+                    <label for="modalFullName">Full Name</label>
+                    <input type="text" id="modalFullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email Address</label>
+                    <input type="email" id="modalEmail" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="modalSubject">Subject</label>
+                    <input type="text" id="modalSubject" required placeholder="Brief description">
+                </div>
+                <div class="form-group">
+                    <label for="modalCategory">Category</label>
+                    <select id="modalCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="service">Service Quality</option>
+                        <option value="product">Product Defect</option>
+                        <option value="billing">Billing Issue</option>
+                        <option value="delivery">Delivery Problem</option>
+                        <option value="customer-support">Customer Support</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modalDescription">Description</label>
+                    <textarea id="modalDescription" required placeholder="Detailed information..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Complaint</button>
+            </form>
+        </div>
+    </div>
+
+    </div> <!-- Close main-content div -->
+
+    <script>
+        // ============ LOCAL STORAGE MANAGEMENT ============
+        const STORAGE_KEY = 'complaint_system_data';
+        const USER_STORAGE_KEY = 'complaint_system_user';
+
+        class ComplaintSystem {
+            constructor() {
+                this.currentUser = this.loadUser();
+                this.complaints = this.loadComplaints();
+                this.isAuthenticated = !!this.currentUser;
+            }
+
+            // Load user from localStorage
+            loadUser() {
+                const user = localStorage.getItem(USER_STORAGE_KEY);
+                return user ? JSON.parse(user) : null;
+            }
+
+            // Save user to localStorage
+            saveUser(user) {
+                localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+                this.currentUser = user;
+                this.isAuthenticated = true;
+            }
+
+            // Logout user
+            logout() {
+                localStorage.removeItem(USER_STORAGE_KEY);
+                this.currentUser = null;
+                this.isAuthenticated = false;
+            }
+
+            // Load complaints from localStorage
+            loadComplaints() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            // Save complaints to localStorage
+            saveComplaints() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(this.complaints));
+            }
+
+            // Add new complaint
+            addComplaint(complaintData) {
+                const complaint = {
+                    id: Date.now(),
+                    ...complaintData,
+                    createdDate: new Date().toISOString(),
+                    updatedDate: new Date().toISOString(),
+                    userId: this.currentUser?.id,
+                    comments: [],
+                    attachments: [],
+                    resolution: null
+                };
+                this.complaints.unshift(complaint);
+                this.saveComplaints();
+                return complaint;
+            }
+
+            // Update complaint
+            updateComplaint(id, updates) {
+                const complaint = this.complaints.find(c => c.id === id);
+                if (complaint) {
+                    Object.assign(complaint, updates);
+                    complaint.updatedDate = new Date().toISOString();
+                    this.saveComplaints();
+                    return complaint;
+                }
+                return null;
+            }
+
+            // Delete complaint
+            deleteComplaint(id) {
+                this.complaints = this.complaints.filter(c => c.id !== id);
+                this.saveComplaints();
+            }
+
+            // Get user complaints
+            getUserComplaints() {
+                if (!this.currentUser) return this.complaints;
+                return this.complaints.filter(c => c.userId === this.currentUser.id);
+            }
+
+            // Get statistics
+            getStatistics() {
+                const userComplaints = this.getUserComplaints();
+                return {
+                    total: userComplaints.length,
+                    open: userComplaints.filter(c => c.status === 'open').length,
+                    inProgress: userComplaints.filter(c => c.status === 'in-progress').length,
+                    resolved: userComplaints.filter(c => c.status === 'resolved').length,
+                    closed: userComplaints.filter(c => c.status === 'closed').length,
+                    highPriority: userComplaints.filter(c => c.priority === 'high').length
+                };
+            }
+
+            // Get complaints by filter
+            getFilteredComplaints(filters = {}) {
+                let filtered = this.getUserComplaints();
+
+                if (filters.status) {
+                    filtered = filtered.filter(c => c.status === filters.status);
+                }
+                if (filters.priority) {
+                    filtered = filtered.filter(c => c.priority === filters.priority);
+                }
+                if (filters.category) {
+                    filtered = filtered.filter(c => c.category === filters.category);
+                }
+                if (filters.search) {
+                    const search = filters.search.toLowerCase();
+                    filtered = filtered.filter(c =>
+                        c.title.toLowerCase().includes(search) ||
+                        c.description.toLowerCase().includes(search)
+                    );
+                }
+
+                return filtered.sort((a, b) => 
+                    new Date(b.createdDate) - new Date(a.createdDate)
+                );
+            }
+
+            // Add comment to complaint
+            addComment(complaintId, comment) {
+                const complaint = this.complaints.find(c => c.id === complaintId);
+                if (complaint) {
+                    complaint.comments.push({
+                        id: Date.now(),
+                        author: this.currentUser?.name || 'Anonymous',
+                        text: comment,
+                        date: new Date().toISOString()
+                    });
+                    this.saveComplaints();
+                }
+            }
+        }
+
+        // Initialize system
+        const system = new ComplaintSystem();
+        let currentViewComplaint = null;
+        let cameraStream = null;
+        let currentUserLocation = null;
+        let capturedImageData = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthStatus();
+            if (system.isAuthenticated) {
+                showMainContent();
+            }
+        });
+
+        function checkAuthStatus() {
+            if (system.isAuthenticated) {
+                return true;
+            }
+            return false;
+        }
+
+        function showMainContent() {
+            document.getElementById('authPage').classList.remove('active');
+            document.getElementById('mainContent').classList.remove('hidden');
+            initializeUI();
+            renderComplaints();
+            renderGroups();
+            updateDashboard();
+            updateNavAuth();
+        }
+
+        function hideMainContent() {
+            document.getElementById('authPage').classList.add('active');
+            document.getElementById('mainContent').classList.add('hidden');
+        }
+
+        function updateNavAuth() {
+            const navLinks = document.querySelector('.nav-links');
+            if (!navLinks) return;
+            
+            let loginBtn = navLinks.querySelector('.btn-primary');
+            if (!loginBtn) {
+                const li = document.createElement('li');
+                li.innerHTML = '<button class="btn btn-primary btn-small" onclick="handleLogoutFromNav()">Logout</button>';
+                navLinks.appendChild(li);
+            } else {
+                if (system.isAuthenticated) {
+                    loginBtn.textContent = `${system.currentUser.name} (Logout)`;
+                    loginBtn.onclick = handleLogoutFromNav;
+                }
+            }
+        }
+
+        function initializeUI() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                if (!input.value) input.value = today;
+            });
+        }
+
+        function updateDashboard() {
+            const stats = system.getStatistics();
+            const statsBoxes = document.querySelectorAll('.stat-number');
+            if (statsBoxes.length >= 4) {
+                statsBoxes[0].textContent = stats.total;
+                statsBoxes[1].textContent = stats.resolved;
+                statsBoxes[2].textContent = stats.inProgress;
+                statsBoxes[3].textContent = stats.open;
+            }
+        }
+
+        function renderComplaints(filters = {}) {
+            const list = document.getElementById('complaintsList');
+            const complaints = system.getFilteredComplaints(filters);
+
+            if (complaints.length === 0) {
+                list.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-light);">No complaints found.</div>';
+                return;
+            }
+
+            list.innerHTML = complaints.map(complaint => `
+                <div class="complaint-item">
+                    <div class="complaint-info">
+                        <div class="complaint-title">${escapeHtml(complaint.title)}</div>
+                        <div class="complaint-meta">
+                            <span>👤 ${escapeHtml(complaint.name)}</span>
+                            <span>📅 ${formatDate(complaint.createdDate)}</span>
+                            <span>📂 ${complaint.category.replace('-', ' ')}</span>
+                            <span>🆔 #${complaint.id}</span>
+                        </div>
+                        <div class="complaint-description">${escapeHtml(complaint.description.substring(0, 150))}${complaint.description.length > 150 ? '...' : ''}</div>
+                        <div style="margin-top: 1rem;">
+                            <span class="status-badge status-${complaint.status}">${complaint.status.replace('-', ' ').toUpperCase()}</span>
+                            <span class="priority-badge priority-${complaint.priority}" style="margin-left: 0.5rem;">${complaint.priority.toUpperCase()}</span>
+                        </div>
+                    </div>
+                    <div class="complaint-actions">
+                        <button class="btn btn-primary btn-small" onclick="viewComplaint(${complaint.id})">View</button>
+                        <button class="btn btn-secondary btn-small" onclick="editComplaintModal(${complaint.id})">Edit</button>
+                        <button class="btn btn-secondary btn-small" onclick="deleteComplaintConfirm(${complaint.id})" style="color: var(--danger);">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ MODAL FUNCTIONS ============
+        function openLoginModal() {
+            if (!system.isAuthenticated) {
+                showToast('Please login first', 'error');
+                hideMainContent();
+                return;
+            }
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function openComplaintModal() {
+            if (!system.isAuthenticated) {
+                showToast('Please login first to file a complaint', 'error');
+                hideMainContent();
+                return;
+            }
+            document.getElementById('complaintModal').classList.add('active');
+        }
+
+        function closeComplaintModal() {
+            document.getElementById('complaintModal').classList.remove('active');
+        }
+
+        // ============ AUTHENTICATION ============
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabs = document.querySelectorAll('.auth-tab-btn');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector(`[onclick="switchAuthTab('${tab}')"]`)?.classList.add('active');
+
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+            }
+
+            clearAuthMessages();
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+            } else {
+                input.type = 'password';
+            }
+        }
+
+        function clearAuthMessages() {
+            document.getElementById('authError').classList.remove('show');
+            document.getElementById('authSuccess').classList.remove('show');
+        }
+
+        function showAuthError(message) {
+            const errorEl = document.getElementById('authError');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function showAuthSuccess(message) {
+            const successEl = document.getElementById('authSuccess');
+            successEl.textContent = message;
+            successEl.classList.add('show');
+        }
+
+        function handleAuthLogin(e) {
+            e.preventDefault();
+            clearAuthMessages();
+
+            const email = document.getElementById('authLoginEmail').value.trim();
+            const password = document.getElementById('authLoginPassword').value;
+
+            // Validation
+            if (!email || !password) {
+                showAuthError('Please fill in all fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAuthError('Password must be at least 6 characters');
+                return;
+            }
+
+            // Create user
+            const user = {
+                id: Date.now(),
+                email: email,
+                name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                loginDate: new Date().toISOString()
+            };
+
+            system.saveUser(user);
+            showAuthSuccess('Login successful! Welcome to ComplaintHub');
+
+            // Delay to show message
+            setTimeout(() => {
+                document.getElementById('authLoginEmail').value = '';
+                document.getElementById('authLoginPassword').value = '';
+                showMainContent();
+            }, 1500);
+        }
+
+        function handleAuthSignup(e) {
+            e.preventDefault();
+            clearAuthMessages();
+
+            const name = document.getElementById('authSignupName').value.trim();
+            const email = document.getElementById('authSignupEmail').value.trim();
+            const password = document.getElementById('authSignupPassword').value;
+            const confirmPassword = document.getElementById('authSignupConfirm').value;
+
+            // Validation
+            if (!name || !email || !password || !confirmPassword) {
+                showAuthError('Please fill in all fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAuthError('Password must be at least 6 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAuthError('Passwords do not match');
+                return;
+            }
+
+            // Create user
+            const user = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                registrationDate: new Date().toISOString()
+            };
+
+            system.saveUser(user);
+            showAuthSuccess('Account created successfully! Welcome to ComplaintHub');
+
+            // Delay to show message
+            setTimeout(() => {
+                document.getElementById('authSignupName').value = '';
+                document.getElementById('authSignupEmail').value = '';
+                document.getElementById('authSignupPassword').value = '';
+                document.getElementById('authSignupConfirm').value = '';
+                showMainContent();
+            }, 1500);
+        }
+
+        function socialLogin(provider) {
+            // Simulate social media login
+            let userData = {
+                name: '',
+                email: '',
+                password: generateSecurePassword()
+            };
+
+            if (provider === 'google') {
+                userData.name = 'Google User ' + Math.floor(Math.random() * 10000);
+                userData.email = 'user_' + Math.floor(Math.random() * 100000) + '@gmail.com';
+            } else if (provider === 'facebook') {
+                userData.name = 'Facebook User ' + Math.floor(Math.random() * 10000);
+                userData.email = 'user_' + Math.floor(Math.random() * 100000) + '@facebook.com';
+            }
+
+            try {
+                // Check if user exists, if not create new user
+                const existingUser = JSON.parse(localStorage.getItem('users') || '[]').find(u => u.email === userData.email);
+                
+                if (existingUser) {
+                    // Login existing user
+                    system.login(userData.email, existingUser.password);
+                    showAuthSuccess(`Welcome back, ${existingUser.name}!`);
+                } else {
+                    // Create new user and login
+                    system.signup(userData.name, userData.email, userData.password);
+                    system.login(userData.email, userData.password);
+                    showAuthSuccess(`Welcome ${userData.name}! Account created successfully.`);
+                }
+
+                // Show main content after successful login
+                setTimeout(() => {
+                    hideAuthPage();
+                    showMainContent();
+                }, 1000);
+            } catch (error) {
+                showAuthError(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login failed: ${error.message}`);
+            }
+        }
+
+        function generateSecurePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let password = '';
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return password;
+        }
+
+        function handleLogoutFromNav() {
+            if (confirm('Are you sure you want to logout?')) {
+                system.logout();
+                showToast('Logged out successfully', 'info');
+                hideMainContent();
+                clearAuthMessages();
+                switchAuthTab('login');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (email && password.length >= 6) {
+                const user = {
+                    id: Date.now(),
+                    email: email,
+                    name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                    loginDate: new Date().toISOString()
+                };
+                system.saveUser(user);
+                showToast(`Welcome, ${user.name}!`, 'success');
+                closeLoginModal();
+                updateNavAuth();
+                updateDashboard();
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                showToast('Please enter valid credentials', 'error');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                system.logout();
+                showToast('Logged out successfully', 'info');
+                hideMainContent();
+                clearAuthMessages();
+                switchAuthTab('login');
+            }
+        }
+
+        // ============ CAMERA & LOCATION FUNCTIONS ============
+        function startCamera() {
+            const startBtn = document.getElementById('startCameraBtn');
+            const captureBtn = document.getElementById('captureBtn');
+            const stopBtn = document.getElementById('stopCameraBtn');
+            const video = document.getElementById('cameraFeed');
+
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                .then(stream => {
+                    cameraStream = stream;
+                    video.srcObject = stream;
+                    startBtn.style.display = 'none';
+                    captureBtn.style.display = 'block';
+                    stopBtn.style.display = 'block';
+                    showToast('Camera started successfully', 'success');
+                })
+                .catch(err => {
+                    showToast('Unable to access camera. Please check permissions.', 'error');
+                    console.error('Camera error:', err);
+                });
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            document.getElementById('startCameraBtn').style.display = 'block';
+            document.getElementById('captureBtn').style.display = 'none';
+            document.getElementById('stopCameraBtn').style.display = 'none';
+            showToast('Camera stopped', 'info');
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('cameraFeed');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            
+            capturedImageData = canvas.toDataURL('image/jpeg', 0.8);
+            document.getElementById('capturedImage').src = capturedImageData;
+            document.getElementById('capturedImage').style.display = 'block';
+            document.getElementById('photoData').value = capturedImageData;
+            
+            showToast('Photo captured successfully!', 'success');
+        }
+
+        function getLocation() {
+            if (!navigator.geolocation) {
+                showToast('Geolocation is not supported by your browser', 'error');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const accuracy = Math.round(position.coords.accuracy);
+                    
+                    currentUserLocation = { lat, lng, accuracy };
+                    document.getElementById('latitude').textContent = lat.toFixed(6);
+                    document.getElementById('longitude').textContent = lng.toFixed(6);
+                    document.getElementById('accuracy').textContent = accuracy;
+                    document.getElementById('locationInfo').style.display = 'block';
+                    document.getElementById('locationData').value = JSON.stringify(currentUserLocation);
+                    
+                    showToast('Location captured!', 'success');
+                },
+                error => {
+                    showToast('Unable to get location. Please enable location services.', 'error');
+                    console.error('Location error:', error);
+                }
+            );
+        }
+
+        // ============ GROUPS MANAGEMENT ============
+        function openGroupsModal() {
+            if (!system.isAuthenticated) {
+                showToast('Please login first', 'error');
+                return;
+            }
+            document.getElementById('groupsModal').classList.add('active');
+            loadUserGroups();
+        }
+
+        function closeGroupsModal() {
+            document.getElementById('groupsModal').classList.remove('active');
+        }
+
+        function switchGroupTab(tab) {
+            const createForm = document.getElementById('createGroupForm');
+            const manageForm = document.getElementById('manageGroupForm');
+            const tabs = document.querySelectorAll('#groupsModal .auth-tab-btn');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector(`[onclick="switchGroupTab('${tab}')"]`)?.classList.add('active');
+
+            if (tab === 'create') {
+                createForm.style.display = 'block';
+                manageForm.style.display = 'none';
+            } else {
+                createForm.style.display = 'none';
+                manageForm.style.display = 'block';
+                loadUserGroups();
+            }
+        }
+
+        function createGroup(e) {
+            e.preventDefault();
+            const groupName = document.getElementById('groupName').value;
+            const groupDescription = document.getElementById('groupDescription').value;
+            const groupType = document.getElementById('groupType').value;
+
+            const group = {
+                id: Date.now(),
+                name: groupName,
+                description: groupDescription,
+                type: groupType,
+                creator: system.currentUser.id,
+                creatorName: system.currentUser.name,
+                members: [{ id: system.currentUser.id, name: system.currentUser.name, email: system.currentUser.email, role: 'admin' }],
+                createdDate: new Date().toISOString()
+            };
+
+            let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            groups.push(group);
+            localStorage.setItem('groups', JSON.stringify(groups));
+
+            showToast('Group created successfully!', 'success');
+            document.getElementById('createGroupForm').reset();
+            renderGroups();
+            loadUserGroups();
+            closeGroupsModal();
+        }
+
+        function loadUserGroups() {
+            const selectGroup = document.getElementById('selectGroup');
+            const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const userGroups = groups.filter(g => 
+                g.creator === system.currentUser.id || g.members.some(m => m.id === system.currentUser.id)
+            );
+
+            selectGroup.innerHTML = '<option value="">-- Select a group --</option>';
+            userGroups.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.name;
+                selectGroup.appendChild(option);
+            });
+
+            // Also update complaint form group selector
+            const groupSelect = document.getElementById('groupSelect');
+            groupSelect.innerHTML = '<option value="">Personal Complaint</option>';
+            userGroups.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = group.name;
+                groupSelect.appendChild(option);
+            });
+        }
+
+        function loadGroupMembers() {
+            const selectGroup = document.getElementById('selectGroup').value;
+            const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const group = groups.find(g => g.id == selectGroup);
+
+            if (!group || group.creator !== system.currentUser.id) {
+                showToast('Only the group creator can manage members', 'error');
+                return;
+            }
+
+            const membersList = document.getElementById('membersList');
+            membersList.innerHTML = group.members.map(member => `
+                <div class="member-item">
+                    ${member.name} (${member.email}) - ${member.role.toUpperCase()}
+                    ${member.role !== 'admin' ? `<button type="button" onclick="removeMember(${selectGroup}, ${member.id})" style="color: #ef4444; background: none; border: none; cursor: pointer; float: right;">✕</button>` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('currentMembers').style.display = 'block';
+        }
+
+        function addMember() {
+            const selectGroup = document.getElementById('selectGroup').value;
+            const memberEmail = document.getElementById('memberEmail').value;
+            const memberName = document.getElementById('memberName').value;
+
+            if (!selectGroup) {
+                showToast('Please select a group', 'error');
+                return;
+            }
+            if (!memberEmail || !memberName) {
+                showToast('Please fill in all member details', 'error');
+                return;
+            }
+
+            let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const groupIndex = groups.findIndex(g => g.id == selectGroup);
+
+            if (groupIndex === -1 || groups[groupIndex].creator !== system.currentUser.id) {
+                showToast('Only the group creator can add members', 'error');
+                return;
+            }
+
+            const group = groups[groupIndex];
+            const memberExists = group.members.some(m => m.email === memberEmail);
+
+            if (memberExists) {
+                showToast('This member is already in the group', 'info');
+                return;
+            }
+
+            group.members.push({
+                id: Date.now(),
+                name: memberName,
+                email: memberEmail,
+                role: 'member'
+            });
+
+            localStorage.setItem('groups', JSON.stringify(groups));
+            showToast('Member added successfully!', 'success');
+            document.getElementById('memberEmail').value = '';
+            document.getElementById('memberName').value = '';
+            loadGroupMembers();
+        }
+
+        function removeMember(groupId, memberId) {
+            if (!confirm('Are you sure you want to remove this member?')) return;
+
+            let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const groupIndex = groups.findIndex(g => g.id == groupId);
+
+            if (groupIndex !== -1) {
+                groups[groupIndex].members = groups[groupIndex].members.filter(m => m.id !== memberId);
+                localStorage.setItem('groups', JSON.stringify(groups));
+                showToast('Member removed', 'info');
+                loadGroupMembers();
+            }
+        }
+
+        function renderGroups() {
+            const groupsList = document.getElementById('groupsList');
+            const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const userGroups = groups.filter(g => 
+                g.creator === system.currentUser?.id || g.members?.some(m => m.id === system.currentUser?.id)
+            );
+
+            if (userGroups.length === 0) {
+                groupsList.innerHTML = '<p style="text-align: center; color: #b8b8b8; grid-column: 1/-1;">No groups yet. Create your first group!</p>';
+                return;
+            }
+
+            groupsList.innerHTML = userGroups.map(group => `
+                <div class="group-card">
+                    <h3>${group.name}</h3>
+                    <div class="group-info">
+                        <strong>Type:</strong> ${group.type}<br>
+                        <strong>Members:</strong> ${group.members.length}<br>
+                        <strong>Created:</strong> ${formatDate(group.createdDate)}
+                    </div>
+                    ${group.description ? `<p style="color: #b8b8b8; margin-bottom: 1rem;">${group.description}</p>` : ''}
+                    <div class="members-list">
+                        ${group.members.map(m => `<div class="member-item">${m.name} ${m.role === 'admin' ? '👨‍💼' : '👤'}</div>`).join('')}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary btn-small" onclick="viewGroupDetails(${group.id})">View</button>
+                        ${group.creator === system.currentUser?.id ? `<button class="btn btn-secondary btn-small" onclick="openGroupsModal()">Manage</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewGroupDetails(groupId) {
+            const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+            const group = groups.find(g => g.id === groupId);
+            if (group) {
+                showToast(`Viewing group: ${group.name}`, 'info');
+            }
+        }
+
+        // ============ COMPLAINT MANAGEMENT ============
+        function submitComplaint(e) {
+            e.preventDefault();
+            
+            if (!system.isAuthenticated) {
+                showToast('Please login first', 'error');
+                return;
+            }
+
+            const form = e.target;
+            const formData = new FormData(form);
+
+            const complaintData = {
+                title: formData.get('subject') || formData.get('modalSubject'),
+                name: system.currentUser.name,
+                email: system.currentUser.email,
+                phone: formData.get('phone') || '',
+                category: formData.get('category') || formData.get('modalCategory'),
+                description: formData.get('description') || formData.get('modalDescription'),
+                priority: formData.get('priority') || 'medium',
+                status: 'open',
+                photoData: capturedImageData,
+                location: currentUserLocation,
+                groupId: formData.get('groupSelect') || null,
+                hasPhoto: !!capturedImageData,
+                hasLocation: !!currentUserLocation
+            };
+
+            // Validate
+            if (!complaintData.title || !complaintData.description) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            const complaint = system.addComplaint(complaintData);
+            showToast('Complaint submitted successfully! Reference ID: #' + complaint.id, 'success');
+            form.reset();
+            capturedImageData = null;
+            currentUserLocation = null;
+            document.getElementById('capturedImage').style.display = 'none';
+            document.getElementById('locationInfo').style.display = 'none';
+            closeComplaintModal();
+            renderComplaints();
+            updateDashboard();
+            
+            setTimeout(() => {
+                document.getElementById('complaints').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        function viewComplaint(id) {
+            const complaint = system.complaints.find(c => c.id === id);
+            if (!complaint) return;
+
+            currentViewComplaint = complaint;
+            const modal = document.getElementById('complaintModal');
+            const content = modal.querySelector('.modal-content');
+            
+            content.innerHTML = `
+                <div class="modal-header">
+                    <h2>Complaint Details - #${complaint.id}</h2>
+                    <button class="close-btn" onclick="closeComplaintModal()">&times;</button>
+                </div>
+                <div style="padding: 1.5rem; max-height: 70vh; overflow-y: auto;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Title</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">${escapeHtml(complaint.title)}</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Reference ID</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">#${complaint.id}</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Status</label>
+                            <p style="margin: 0.5rem 0;"><span class="status-badge status-${complaint.status}">${complaint.status.replace('-', ' ').toUpperCase()}</span></p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Priority</label>
+                            <p style="margin: 0.5rem 0;"><span class="priority-badge priority-${complaint.priority}">${complaint.priority.toUpperCase()}</span></p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Category</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">${complaint.category.replace('-', ' ')}</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Submitted</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">${formatDate(complaint.createdDate)}</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Complainant</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">${escapeHtml(complaint.name)}</p>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-light); font-size: 0.9rem;">Email</label>
+                            <p style="font-weight: 600; margin: 0.5rem 0;">${escapeHtml(complaint.email)}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="color: var(--text-light); font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Description</label>
+                        <div style="background: var(--bg-light); padding: 1rem; border-radius: 0.5rem; line-height: 1.8;">${escapeHtml(complaint.description)}</div>
+                    </div>
+
+                    ${complaint.resolution ? `
+                        <div style="margin-bottom: 2rem; background: rgba(16, 185, 129, 0.05); padding: 1rem; border-radius: 0.5rem; border-left: 4px solid var(--success);">
+                            <label style="color: var(--text-light); font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Resolution</label>
+                            <div>${escapeHtml(complaint.resolution)}</div>
+                        </div>
+                    ` : ''}
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Update Status</label>
+                        <select onchange="updateComplaintStatus(${complaint.id}, this.value)" style="width: 100%; padding: 0.75rem;">
+                            <option value="">-- Select Status --</option>
+                            <option value="open" ${complaint.status === 'open' ? 'selected' : ''}>Open</option>
+                            <option value="in-progress" ${complaint.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                            <option value="resolved" ${complaint.status === 'resolved' ? 'selected' : ''}>Resolved</option>
+                            <option value="closed" ${complaint.status === 'closed' ? 'selected' : ''}>Closed</option>
+                        </select>
+                    </div>
+
+                    ${complaint.status === 'resolved' && !complaint.resolution ? `
+                        <div style="margin-bottom: 2rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Add Resolution</label>
+                            <textarea id="resolutionText" placeholder="Describe how this complaint was resolved..." style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 0.5rem; min-height: 100px;"></textarea>
+                            <button type="button" onclick="addResolution(${complaint.id})" class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;">Save Resolution</button>
+                        </div>
+                    ` : ''}
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 1rem; font-weight: 600;">Comments (${complaint.comments.length})</label>
+                        <div style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
+                            ${complaint.comments.length > 0 ? complaint.comments.map(c => `
+                                <div style="background: var(--bg-light); padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div style="font-weight: 600; font-size: 0.9rem;">${escapeHtml(c.author)}</div>
+                                    <div style="color: var(--text-light); font-size: 0.85rem;">${formatDate(c.date)}</div>
+                                    <div style="margin-top: 0.5rem;">${escapeHtml(c.text)}</div>
+                                </div>
+                            `).join('') : '<p style="color: var(--text-light);">No comments yet.</p>'}
+                        </div>
+                        <input type="text" id="newComment" placeholder="Add a comment..." style="width: 100%; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: 0.5rem; margin-bottom: 0.5rem;">
+                        <button type="button" onclick="addCommentToComplaint(${complaint.id})" class="btn btn-primary" style="width: 100%;">Add Comment</button>
+                    </div>
+
+                    <button onclick="closeComplaintModal()" class="btn btn-secondary" style="width: 100%;">Close</button>
+                </div>
+            `;
+            
+            openComplaintModal();
+        }
+
+        function editComplaintModal(id) {
+            const complaint = system.complaints.find(c => c.id === id);
+            if (!complaint || complaint.userId !== system.currentUser?.id) {
+                showToast('You can only edit your own complaints', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('complaintModal');
+            const content = modal.querySelector('.modal-content');
+            
+            content.innerHTML = `
+                <div class="modal-header">
+                    <h2>Edit Complaint #${complaint.id}</h2>
+                    <button class="close-btn" onclick="closeComplaintModal()">&times;</button>
+                </div>
+                <form onsubmit="saveEditComplaint(event, ${complaint.id})">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" value="${escapeHtml(complaint.title)}" id="editTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="editCategory" required>
+                            <option value="service" ${complaint.category === 'service' ? 'selected' : ''}>Service Quality</option>
+                            <option value="product" ${complaint.category === 'product' ? 'selected' : ''}>Product Defect</option>
+                            <option value="billing" ${complaint.category === 'billing' ? 'selected' : ''}>Billing Issue</option>
+                            <option value="delivery" ${complaint.category === 'delivery' ? 'selected' : ''}>Delivery Problem</option>
+                            <option value="customer-support" ${complaint.category === 'customer-support' ? 'selected' : ''}>Customer Support</option>
+                            <option value="other" ${complaint.category === 'other' ? 'selected' : ''}>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="editPriority" required>
+                            <option value="low" ${complaint.priority === 'low' ? 'selected' : ''}>Low</option>
+                            <option value="medium" ${complaint.priority === 'medium' ? 'selected' : ''}>Medium</option>
+                            <option value="high" ${complaint.priority === 'high' ? 'selected' : ''}>High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="editDescription" required>${escapeHtml(complaint.description)}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Save Changes</button>
+                </form>
+            `;
+            
+            openComplaintModal();
+        }
+
+        function saveEditComplaint(e, id) {
+            e.preventDefault();
+            const updates = {
+                title: document.getElementById('editTitle').value,
+                category: document.getElementById('editCategory').value,
+                priority: document.getElementById('editPriority').value,
+                description: document.getElementById('editDescription').value
+            };
+
+            system.updateComplaint(id, updates);
+            showToast('Complaint updated successfully', 'success');
+            closeComplaintModal();
+            renderComplaints();
+            updateDashboard();
+        }
+
+        function addResolution(id) {
+            const resolution = document.getElementById('resolutionText').value;
+            if (!resolution.trim()) {
+                showToast('Please enter a resolution', 'error');
+                return;
+            }
+            system.updateComplaint(id, { resolution: resolution });
+            showToast('Resolution added successfully', 'success');
+            viewComplaint(id);
+        }
+
+        function addCommentToComplaint(id) {
+            const comment = document.getElementById('newComment').value;
+            if (!comment.trim()) {
+                showToast('Please enter a comment', 'error');
+                return;
+            }
+            system.addComment(id, comment);
+            showToast('Comment added successfully', 'success');
+            viewComplaint(id);
+        }
+
+        function updateComplaintStatus(id, status) {
+            if (!status) return;
+            system.updateComplaint(id, { status: status });
+            showToast('Status updated successfully', 'success');
+            viewComplaint(id);
+        }
+
+        function deleteComplaintConfirm(id) {
+            if (confirm('Are you sure you want to delete this complaint? This action cannot be undone.')) {
+                system.deleteComplaint(id);
+                showToast('Complaint deleted successfully', 'info');
+                renderComplaints();
+                updateDashboard();
+            }
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // ============ EVENT LISTENERS ============
+        document.addEventListener('click', (e) => {
+            const loginModal = document.getElementById('loginModal');
+            const complaintModal = document.getElementById('complaintModal');
+            if (e.target === loginModal) closeLoginModal();
+            if (e.target === complaintModal) closeComplaintModal();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============ FILTER FUNCTIONS ============
+        function applyFilters() {
+            const filters = {
+                search: document.getElementById('searchInput').value,
+                status: document.getElementById('statusFilter').value,
+                priority: document.getElementById('priorityFilter').value,
+                category: document.getElementById('categoryFilter').value
+            };
+            renderComplaints(filters);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('priorityFilter').value = '';
+            document.getElementById('categoryFilter').value = '';
+            renderComplaints();
+        }
+    </script>
+</body>
+</html>
